@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>범용 웹소설 번역기</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="sepia" data-font="serif">
+<div id="app">
+  <header class="app-header">
+    <div class="app-title">🌐 범용 웹소설 번역기 <span class="ver">v2.0</span></div>
+    <div id="engineBadge" class="engine-badge">무료 기본</div>
+  </header>
+
+  <main id="content">
+    <!-- ============ 브라우저 ============ -->
+    <section id="view-browser" class="view active">
+      <div class="browser-bar">
+        <div class="url-row">
+          <input id="browserUrlInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="주소 입력 (예: h.syosetu.org/…)">
+          <button id="browserGoBtn" class="btn btn-dark">이동</button>
+        </div>
+        <div class="quick-row" id="quickRow">
+          <button class="chip" data-url="https://h.syosetu.org/">하멜른</button>
+          <button class="chip" data-url="https://syosetu.com/">소설가가 되자</button>
+          <button class="chip" data-url="https://kakuyomu.jp/">카쿠요무</button>
+          <button class="chip" id="browserHomeChip">홈</button>
+        </div>
+        <div class="browser-nav-row">
+          <button id="browserBackBtn" class="icon-btn" title="뒤로">◀</button>
+          <button id="browserFwdBtn" class="icon-btn" title="앞으로">▶</button>
+          <button id="browserReloadBtn" class="icon-btn" title="새로고침">↻</button>
+          <div id="browserPageTitle" class="browser-page-title">시작 페이지</div>
+          <button id="browserTranslateBtn" class="btn btn-primary btn-translate-page">✦ 이 페이지 번역</button>
+        </div>
+        <div id="browserLoadingBar" class="loading-bar"><div id="browserLoadingFill"></div></div>
+      </div>
+      <div id="browserSlot" class="browser-slot">
+        <div class="browser-placeholder">웹소설 사이트를 열면 여기에 표시됩니다.</div>
+      </div>
+    </section>
+
+    <!-- ============ 번역 ============ -->
+    <section id="view-translate" class="view">
+      <div class="card source-card">
+        <div class="card-head">
+          <span class="card-title">원문 (일본어)</span>
+          <button id="toggleSourceCardBtn" class="link-btn">접기</button>
+        </div>
+        <div id="sourceBody">
+          <input id="titleInput" type="text" placeholder="제목 (비워 두면 자동)" maxlength="120">
+          <textarea id="sourceText" placeholder="번역할 일본어 본문을 붙여넣으세요. 브라우저 탭에서 '이 페이지 번역'을 누르면 제목과 본문이 자동으로 채워집니다." rows="5"></textarea>
+          <div class="source-meta">
+            <span id="sourceCount">0자</span>
+            <button id="clearSourceBtn" class="link-btn">지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="translateBtn" class="btn btn-primary btn-grow">번역 시작</button>
+        <button id="openHistoryBtn" class="btn btn-ghost">보관함 <span id="historyCountBadge" class="count-badge">0</span></button>
+      </div>
+
+      <div id="translateStatus" class="status-bar hidden">
+        <div class="spinner"></div>
+        <span id="translateStatusText">번역 중…</span>
+        <button id="cancelTranslateBtn" class="link-btn hidden">중지</button>
+      </div>
+      <div id="translateError" class="error-box hidden"></div>
+      <div id="translateNotice" class="notice-box hidden"></div>
+
+      <div id="readerCard" class="card reader-card hidden">
+        <div class="reader-toolbar">
+          <div class="reader-title-wrap">
+            <div id="readerTitle" class="reader-title"></div>
+            <div id="readerMeta" class="reader-meta"></div>
+          </div>
+          <div class="reader-actions">
+            <button id="viewToggleBtn" class="btn btn-sm btn-ghost">원문 보기</button>
+            <button id="copyBtn" class="btn btn-sm btn-ghost">복사</button>
+          </div>
+        </div>
+        <div id="readerView" class="reader-view"></div>
+        <div class="reader-foot" id="readerFoot"></div>
+      </div>
+    </section>
+
+    <!-- ============ 용어집 ============ -->
+    <section id="view-glossary" class="view">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">용어집 팩</span>
+          <div class="head-actions">
+            <button id="newPackBtn" class="btn btn-sm btn-primary">+ 새 팩</button>
+            <button id="importPackBtn" class="btn btn-sm btn-ghost">JSON 가져오기</button>
+          </div>
+        </div>
+        <div id="packList" class="pack-list"></div>
+        <div class="pack-foot">
+          <button id="exportAllPacksBtn" class="link-btn">전체 팩 내보내기</button>
+          <span id="activePackCount" class="muted"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="active-pack-title">
+            <span class="card-title" id="activePackName"></span>
+            <span class="muted" id="activePackMeta"></span>
+          </div>
+          <div class="head-actions">
+            <button id="addTermBtn" class="btn btn-sm btn-primary">+ 용어</button>
+            <button id="exportPackBtn" class="btn btn-sm btn-ghost">내보내기</button>
+          </div>
+        </div>
+        <div class="glossary-tools">
+          <input id="termSearch" type="search" placeholder="일본어·한국어·설명 검색" autocomplete="off">
+          <div class="filter-chips" id="categoryChips">
+            <button class="chip active" data-cat="전체">전체</button>
+            <button class="chip" data-cat="인물">인물</button>
+            <button class="chip" data-cat="지명">지명</button>
+            <button class="chip" data-cat="마술·검술">마술·검술</button>
+            <button class="chip" data-cat="세력·설정">세력·설정</button>
+          </div>
+        </div>
+        <div id="termList" class="term-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ 설정 ============ -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="card-head"><span class="card-title">번역 엔진</span></div>
+        <div class="engine-options" id="engineOptions">
+          <label class="engine-opt">
+            <input type="radio" name="engine" value="free">
+            <div>
+              <div class="engine-name">무료 기본 번역 <span class="engine-tag">API 키 불필요</span></div>
+              <div class="engine-desc">Google 번역 공개 주소로 바로 번역합니다. 용어집 표기는 마스킹으로 보존합니다.</div>
+            </div>
+          </label>
+          <label class="engine-opt">
+            <input type="radio" name="engine" value="gemini">
+            <div>
+              <div class="engine-name">Gemini API <span class="engine-tag engine-tag-paid">고품질</span></div>
+              <div class="engine-desc">자연스러운 소설 문체로 번역하며, 원문에 나온 용어집 항목만 프롬프트에 넣습니다.</div>
+            </div>
+          </label>
+          <label class="engine-opt">
+            <input type="radio" name="engine" value="openai">
+            <div>
+              <div class="engine-name">OpenAI API <span class="engine-tag engine-tag-paid">고품질</span></div>
+              <div class="engine-desc">ChatGPT 계열 모델로 유려한 한국어 소설 문체 번역을 합니다.</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="geminiKey">Gemini API 키</label>
+          <div class="input-with-btn">
+            <input id="geminiKey" type="password" placeholder="AIza…" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button id="geminiKeyToggle" class="btn btn-sm btn-ghost" type="button">보기</button>
+          </div>
+          <label class="sub" for="geminiModel">Gemini 모델 이름</label>
+          <input id="geminiModel" type="text" placeholder="gemini-2.5-flash" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="openaiKey">OpenAI API 키</label>
+          <div class="input-with-btn">
+            <input id="openaiKey" type="password" placeholder="sk-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button id="openaiKeyToggle" class="btn btn-sm btn-ghost" type="button">보기</button>
+          </div>
+          <label class="sub" for="openaiModel">OpenAI 모델 이름</label>
+          <input id="openaiModel" type="text" placeholder="gpt-4o-mini" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+
+        <div class="test-row">
+          <button id="testEngineBtn" class="btn btn-sm btn-ghost">연결 테스트</button>
+          <span id="testEngineResult" class="muted"></span>
+        </div>
+        <p class="hint">🔒 API 키는 이 기기에만 저장되며(localStorage), 번역할 때 선택한 API로만 전송됩니다. 앱이나 다른 서버로 키를 보내지 않습니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-title">읽기 설정</span></div>
+        <div class="setting-row">
+          <span class="setting-label">테마</span>
+          <div class="seg" id="themeSeg">
+            <button data-theme="white" type="button">화이트</button>
+            <button data-theme="sepia" type="button">세피아</button>
+            <button data-theme="dark" type="button">다크</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">글꼴</span>
+          <div class="seg" id="fontSeg">
+            <button data-font="serif" type="button">명조</button>
+            <button data-font="sans" type="button">고딕</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">글자 크기</span>
+          <div class="size-ctrl">
+            <button id="fontMinus" class="size-btn" type="button">A−</button>
+            <input id="fontSizeRange" type="range" min="14" max="30" step="1" value="18">
+            <button id="fontPlus" class="size-btn" type="button">A+</button>
+            <span id="fontSizeValue" class="size-value">18px</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">용어 하이라이트</span>
+          <label class="switch">
+            <input id="highlightToggle" type="checkbox" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <p class="hint">용어 하이라이트를 켜면 번역문의 용어집 표기에 밑줄이 생기고, 누르면 나무위키 설명을 볼 수 있습니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">번역 보관함 <span id="historyCountText" class="muted"></span></span>
+          <div class="head-actions">
+            <button id="clearHistoryBtn" class="btn btn-sm btn-ghost">모두 삭제</button>
+          </div>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+
+      <div class="app-info">범용 웹소설 번역기 v2.0 · 무료 Google 번역 또는 Gemini / OpenAI API · 모든 기록은 기기 내 저장</div>
+    </section>
+  </main>
+
+  <nav id="tabbar" class="tabbar">
+    <button class="tab active" data-tab="browser" type="button"><span class="tab-ico">🌐</span><span>브라우저</span></button>
+    <button class="tab" data-tab="translate" type="button"><span class="tab-ico">📖</span><span>번역</span></button>
+    <button class="tab" data-tab="glossary" type="button"><span class="tab-ico">📚</span><span>용어집</span></button>
+    <button class="tab" data-tab="settings" type="button"><span class="tab-ico">⚙️</span><span>설정</span></button>
+  </nav>
+</div>
+
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div id="modalSheet" class="modal-sheet"></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="glossary-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

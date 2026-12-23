@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>브라우저 시작 페이지</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 16px 32px;
+    font-family: -apple-system, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background: #F4ECD8; color: #2a2118; line-height: 1.55;
+  }
+  h1 { font-size: 19px; margin: 4px 0 2px; letter-spacing: -0.3px; }
+  p.lead { font-size: 13px; color: #6b5a45; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fffaf0; border: 1px solid #e2d4b6; border-radius: 14px;
+    padding: 14px 12px; box-shadow: 0 1px 2px rgba(80,60,30,.06);
+  }
+  a.card:active { background: #efe3c8; }
+  .card .name { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+  .card .host { font-size: 11px; color: #8a765c; word-break: break-all; }
+  .tips {
+    background: #fffaf0; border: 1px dashed #d8c6a2; border-radius: 14px;
+    padding: 13px 14px; font-size: 12.5px; color: #5c4b36;
+  }
+  .tips strong { color: #2a2118; }
+  .tips li { margin: 5px 0; }
+  .tips ul { margin: 6px 0 0; padding-left: 18px; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; color: #7a4a12;
+    background: #f6e3bd; border-radius: 999px; padding: 2px 8px; margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+  <span class="badge">앱 내 브라우저</span>
+  <h1>웹소설 사이트로 이동하세요</h1>
+  <p class="lead">위 주소창에 아무 주소나 입력하거나, 아래 빠른 링크를 누르세요.</p>
+
+  <div class="grid">
+    <a class="card" href="https://h.syosetu.org/">
+      <div class="name">하멜른</div>
+      <div class="host">h.syosetu.org</div>
+    </a>
+    <a class="card" href="https://syosetu.com/">
+      <div class="name">소설가가 되자</div>
+      <div class="host">syosetu.com</div>
+    </a>
+    <a class="card" href="https://kakuyomu.jp/">
+      <div class="name">카쿠요무</div>
+      <div class="host">kakuyomu.jp</div>
+    </a>
+    <a class="card" href="https://novel18.syosetu.com/">
+      <div class="name">노벨18 (성인)</div>
+      <div class="host">novel18.syosetu.com</div>
+    </a>
+  </div>
+
+  <div class="tips">
+    <strong>사용 팁</strong>
+    <ul>
+      <li>회차 페이지를 연 뒤 위의 <strong>「이 페이지 번역」</strong> 버튼을 누르면 제목과 본문을 추출해 한국어로 번역합니다.</li>
+      <li>Cloudflare 확인·연령 확인·로그인은 이 브라우저 안에서 직접 통과할 수 있습니다. (기기의 IP를 그대로 사용합니다.)</li>
+      <li>뒤로 가기는 앱 상단의 ◀ 버튼이나 폰의 뒤로 가기 버튼을 쓰면 됩니다.</li>
+    </ul>
+  </div>
+</body>
+</html>
